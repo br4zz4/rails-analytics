@@ -23,6 +23,9 @@ jobs:
         with:
           ruby-version: "3.4"
           bundler-cache: true
+      - name: prepare database
+        working-directory: test/dummy
+        run: BUNDLE_GEMFILE="$GITHUB_WORKSPACE/Gemfile" RAILS_ENV=test bin/rails db:schema:load
       - name: test
         run: |
           bundle exec rake
